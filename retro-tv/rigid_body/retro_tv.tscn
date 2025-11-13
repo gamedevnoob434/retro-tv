@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://cw180p638p2u5"]
+
+[ext_resource type="ArrayMesh" uid="uid://dw3n16ihulclv" path="res://мешы/retro_tv.obj" id="1_pl1qd"]
+[ext_resource type="Texture2D" uid="uid://bx5ry78wx4ckt" path="res://текстуры/tv_texture.png" id="2_eldra"]
+[ext_resource type="PackedScene" uid="uid://cdoi4n00qd3e4" path="res://main/game_2d.tscn" id="3_eldra"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkx81"]
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("2_eldra")
+metallic = 1.0
+metallic_texture = ExtResource("2_eldra")
+roughness_texture = ExtResource("2_eldra")
+texture_filter = 0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pl1qd"]
+viewport_path = NodePath("MeshInstance3D/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pl1qd"]
+resource_local_to_scene = true
+disable_fog = true
+albedo_texture = SubResource("ViewportTexture_pl1qd")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pl1qd"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_pl1qd")
+size = Vector2(2, 2.3)
+
+[node name="tv" type="Node3D"]
+
+[node name="tv_model" type="CSGMesh3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.014351368, -0.028756857, 0.0013179779)
+use_collision = true
+collision_priority = 20.0
+mesh = ExtResource("1_pl1qd")
+material = SubResource("StandardMaterial3D_fkx81")
+
+[node name="2d game" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.6998767, 0.001853466, 0.010714126, 0.020205373, 0.009982354, -0.89989156, -0.0033525303, 0.9999483, 0.008963641, -0.11047691, 0.012771666, 1.1627722)
+mesh = SubResource("PlaneMesh_pl1qd")
+skeleton = NodePath("")
+
+[node name="SubViewport" parent="MeshInstance3D" instance=ExtResource("3_eldra")]
+render_target_update_mode = 0

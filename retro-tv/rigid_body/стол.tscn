@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://bsemanjldw8qi"]
+
+[ext_resource type="ArrayMesh" uid="uid://co2vdh8i66ojy" path="res://мешы/стол.obj" id="1_cmjkr"]
+[ext_resource type="Texture2D" uid="uid://c7qaa2ew1jhc5" path="res://текстуры/дерево.png" id="2_3e81y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_71wkx"]
+albedo_texture = ExtResource("2_3e81y")
+metallic = 1.0
+metallic_texture = ExtResource("2_3e81y")
+roughness_texture = ExtResource("2_3e81y")
+
+[node name="CSGMesh3D" type="CSGMesh3D"]
+transform = Transform3D(-0.99999994, 0.0002792254, 0, -0.0002792254, -0.99999994, 0, 0, 0, 1, 0, 0, 0)
+mesh = ExtResource("1_cmjkr")
+material = SubResource("StandardMaterial3D_71wkx")

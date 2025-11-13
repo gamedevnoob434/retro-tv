@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqudwgf3iljvt"]
+
+[ext_resource type="ArrayMesh" uid="uid://du5j74c8kjgm7" path="res://мешы/sy.obj" id="1_uatdd"]
+[ext_resource type="Texture2D" uid="uid://c7766tjvdfarf" path="res://текстуры/Untitled 11-09-2025 01-09-37 (1).png" id="2_bwu6o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pqu65"]
+albedo_color = Color(0.2901961, 1, 1, 1)
+albedo_texture = ExtResource("2_bwu6o")
+texture_filter = 0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_2fgl0"]
+height = 3.9736328
+radius = 0.6044922
+
+[node name="су" type="RigidBody3D"]
+
+[node name="su" type="CSGMesh3D" parent="."]
+use_collision = true
+mesh = ExtResource("1_uatdd")
+material = SubResource("StandardMaterial3D_pqu65")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05908203, 0)
+shape = SubResource("CylinderShape3D_2fgl0")

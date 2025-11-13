@@ -1,0 +1,100 @@
+[gd_scene load_steps=12 format=3 uid="uid://bdftiwcj6rx0f"]
+
+[ext_resource type="Texture2D" uid="uid://cpothihvabwiy" path="res://текстуры/стена.png" id="1_xwkvk"]
+[ext_resource type="Texture2D" uid="uid://enlvwvwafvkm" path="res://текстуры/стенадыра (1).png" id="2_c651c"]
+[ext_resource type="Texture2D" uid="uid://cubkxbvwe6ovb" path="res://текстуры/пол.png" id="3_3wy1v"]
+[ext_resource type="PackedScene" uid="uid://cw180p638p2u5" path="res://rigid_body/retro_tv.tscn" id="5_3wy1v"]
+[ext_resource type="PackedScene" uid="uid://dwld81k24hwng" path="res://cylender/бочка.tscn" id="6_4dugh"]
+[ext_resource type="PackedScene" uid="uid://cdoi4n00qd3e4" path="res://main/game_2d.tscn" id="6_67ri8"]
+[ext_resource type="PackedScene" uid="uid://bsemanjldw8qi" path="res://rigid_body/стол.tscn" id="6_kfbq2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lti8b"]
+albedo_texture = ExtResource("1_xwkvk")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05x1w"]
+albedo_texture = ExtResource("2_c651c")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxskw"]
+albedo_texture = ExtResource("1_xwkvk")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ouk20"]
+albedo_texture = ExtResource("3_3wy1v")
+texture_filter = 0
+
+[node name="main" type="Node3D"]
+
+[node name="стены" type="Node3D" parent="."]
+visible = false
+
+[node name="стенв2" type="CSGBox3D" parent="стены"]
+transform = Transform3D(0.9999973, 0, -0.002321286, 0, 1, 0, 0.002321286, 0, 0.9999973, 0.6782279, 10.495134, -21.05941)
+use_collision = true
+size = Vector3(40.253975, 21.262218, 2.9319916)
+material = SubResource("StandardMaterial3D_lti8b")
+
+[node name="стенв4верх" type="CSGBox3D" parent="стены"]
+transform = Transform3D(0.9999973, 0, -0.002321286, 0, 1, 0, 0.002321286, 0, 0.9999973, 0.6782279, 31.555113, -21.05941)
+size = Vector3(40.253975, 21.262218, 2.9319916)
+material = SubResource("StandardMaterial3D_lti8b")
+
+[node name="стенв1" type="CSGBox3D" parent="стены"]
+transform = Transform3D(0.9999973, 0, -0.002321286, 0, 1, 0, 0.002321286, 0, 0.9999973, 0.56234926, 10.495134, 20.905466)
+use_collision = true
+size = Vector3(40.0027, 21.262218, 2.6820984)
+material = SubResource("StandardMaterial3D_lti8b")
+
+[node name="стенв3верх" type="CSGBox3D" parent="стены"]
+transform = Transform3D(0.9999973, 0, -0.002321286, 0, 1, 0, 0.002321286, 0, 0.9999973, 0.56234926, 31.733994, 20.905466)
+size = Vector3(40.0027, 21.262218, 2.6820984)
+material = SubResource("StandardMaterial3D_lti8b")
+
+[node name="потолок с дыркой" type="CSGBox3D" parent="стены"]
+transform = Transform3D(0.0046774736, -0.9996074, 0.027624743, 0.99998915, 0.0046756887, -0.00012921543, 0, 0.02762505, 0.9996185, 1.271023, 40.79338, -0.41199306)
+size = Vector3(3.2418823, 40.57497, 42.31555)
+material = SubResource("StandardMaterial3D_05x1w")
+
+[node name="стена5еще" type="CSGBox3D" parent="стены"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.82021, 10.106181, -0.065411806)
+use_collision = true
+size = Vector3(1.6571198, 21.833054, 39.42462)
+material = SubResource("StandardMaterial3D_rxskw")
+
+[node name="стена5еще3" type="CSGBox3D" parent="стены"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.727547, 31.766422, -0.05227661)
+size = Vector3(1.6571198, 21.833054, 39.08722)
+material = SubResource("StandardMaterial3D_rxskw")
+
+[node name="стена5еще2" type="CSGBox3D" parent="стены"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.63531, 10.142399, -0.086746216)
+use_collision = true
+size = Vector3(1.6571198, 21.833054, 39.15616)
+material = SubResource("StandardMaterial3D_rxskw")
+
+[node name="стена5еще4" type="CSGBox3D" parent="стены"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.63531, 30.673813, -0.16633606)
+size = Vector3(1.6571198, 19.339209, 39.31534)
+material = SubResource("StandardMaterial3D_rxskw")
+
+[node name="пол и телевизор" type="Node3D" parent="."]
+
+[node name="пол" type="CSGBox3D" parent="пол и телевизор"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72537994, 0.4287119, -0.054800987)
+use_collision = true
+size = Vector3(40, 2, 40)
+material = SubResource("StandardMaterial3D_ouk20")
+
+[node name="стол" parent="пол и телевизор" instance=ExtResource("6_kfbq2")]
+transform = Transform3D(-0.05721557, 5.0019433e-09, 0.99836195, -8.7422784e-08, -1, -1.574539e-17, 0.99836195, -8.7279574e-08, 0.05721557, 1.3040657, 11.775771, -13.565218)
+
+[node name="tv" parent="пол и телевизор" instance=ExtResource("5_3wy1v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.2439165, -11.373434)
+
+[node name="SubViewport" parent="пол и телевизор/tv" instance=ExtResource("6_67ri8")]
+
+[node name="камера" type="Node3D" parent="."]
+
+[node name="бочка" parent="камера" instance=ExtResource("6_4dugh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.038946, 0)
